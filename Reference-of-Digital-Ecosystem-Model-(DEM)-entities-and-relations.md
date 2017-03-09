@@ -1,5 +1,3 @@
-#Reference of Digital Ecosystem Model (DEM) entities and relations
-
 Here a description of the different DEM entities, possible attributes and relations is given. The relations have prefixes that indicate to which ontology they refer to: LRM corresponds to Linked Resource Model (LRM) concepts, DEM items are the different DEM sub-ontologies and SCAPE-preservation refers to the imported preservation ontology from the DEM-Policy model. We do not include all LRM based dependencies and entities within this reference. The following picture summarises the different sub-models and the entities:
 
 ![ Digital Ecosystem Model Overview ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/Digital-Ecosystem-Model_overview.jpg )
