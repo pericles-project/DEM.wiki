@@ -1,33 +1,34 @@
-#Reference of Digital Ecosystem Model (DEM) entities and relations
+# Reference of Digital Ecosystem Model (DEM) entities and relations
 
 Here a description of the different DEM entities, possible attributes and relations is given. The relations have prefixes that indicate to which ontology they refer to: LRM corresponds to Linked Resource Model (LRM) concepts, DEM items are the different DEM sub-ontologies and SCAPE-preservation refers to the imported preservation ontology from the DEM-Policy model. We do not include all LRM based dependencies and entities within this reference. The following picture summarises the different sub-models and the entities:
 
 ![ Digital Ecosystem Model Overview ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/Digital-Ecosystem-Model_overview.jpg )
 
-#DEM Core Model
+# DEM Core Model
 The core model consists of five main entity types which allow to define basic principles that are valid for all inheriting entities of the model, such as the integration of the LRM versioning mechanism for all entities, or relations which can have any DEM entity as target. The following figure shows the elements:
 
 ![ Core Model ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/DEM_Core.jpg )
 
 ## Entities
-###DEM-Core:DigitalObject
+### DEM-Core:DigitalObject
 A *Digital Object* represents any item that is available digitally. It can be an aggregation of other digital objects.
-###DEM-Core:EcosystemActivity
+### DEM-Core:EcosystemActivity
 An *Ecosystem Activity* is an activity executed by an EcosystemAgent. Add a specific activity class from the LRM as second base class to record provenance information, e.g. LRM:ActivityStarted, LRM:ActivityStopped, LRM:ActivitySuspended, LRM:ActivityResumed.
-###DEM-Core:EcosystemAgent
+### DEM-Core:EcosystemAgent
 An *Ecosystem Agent* is an agent in the ecosystem that performs activities.
-###DEM-Core:EcosystemEntity
+### DEM-Core:EcosystemEntity
 The *Ecosystem Entity* is a helper entity. All the DEM classes inherit from this entity. This helps to apply common principles to the entities, e.g. a policy may constrain all entities within a DEM. It is normally not necessary to use this entity for a scenario.
-###DEM-Core:Process
+### DEM-Core:Process
 A *Process* is a description of linked steps on how to transform an input to a certain output.
-###DEM-Core:Policy
+### DEM-Core:Policy
 A *Policy* is a plan that defines the desired state inside a digital ecosystem. A policy describes the 'what' (guidelines) and not the 'how' (implementation).
-###DEM-Core:TechnicalService
+### DEM-Core:TechnicalService
 A *Technical Service* is an infrastructure consisting of hard- and software components and service interfaces. A *Technical Service* provides services for the DE, which can be accessed by its service interfaces. A *Technical Service* consists of infrastructure components, digital objects, processes, and other technical services.
-###DEM-Core:UserCommunity
+### DEM-Core:UserCommunity
 We use *User Community* to mean a designated community similar to the OAIS definition “Designated Community” (OAIS 2012, p1-11 (https://public.ccsds.org/pubs/650x0m2.pdf)), while in the DEM a User Community it is not bound to a definition by the Archive. "Designated Communities" is a concept of the OAIS to denote a group of users which influence the criteria for successful preservation. In DEM a User Community does not only “understand a particular set of information”, but can play an active role in the model.
 
-###Object Properties###
+### Object Properties
+
 | Entity | ObjectProperty | Explanation |
 | --- | --- | --- |
 |DEM-Core:DigitalObject|checksum|A checksum for digital objects, e.g. MD5 or SHA hash.|
@@ -36,7 +37,8 @@ We use *User Community* to mean a designated community similar to the OAIS defin
 | DEM-Core:Process  | function| A description of the function the process performs, or its purpose.|
 | DEM-Core:Process | hasLink| Link to the BPMN implementation.|
 
-###Semantic Relations###
+### Semantic Relations
+
 | From Entity… | Relation | Explanation | …to Entity |
 | --- | --- | --- | --- |
 |All DEM entities|managedBy|This entity is managed by a process.|DEM-Core:UserCommunity|
@@ -55,7 +57,7 @@ We use *User Community* to mean a designated community similar to the OAIS defin
 |DEM-Core:Policy|targetCommunity|The community for which the policy has been designed.|DEM-Core:UserCommunity|
 |DEM-Core:UserCommunity|communityOwns (inverse ownedByCommunity)|A community can own ecosystem entities.|All DEM entities |
 
-#DEM Policy Model
+# DEM Policy Model
 The policy sub-ontology builds up on the policy model from PERICLES as described in [Deliverable 5.3](http://pericles-project.eu/deliverables/78) p.51-71. The policy model contains a specification of the policy entity and a QA (quality assurance) part, which is responsible for validating and ensuring that policies are correctly applied.
 
 ![ Policy Model ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/DEM_Policies.jpg )
@@ -85,7 +87,8 @@ We use *Requirement Level* following the definition of RFC 2119. This can be use
 ### DEM-Policy:Risk
 Describes a risk of a policy.
 
-###Object Properties###
+### Object Properties
+
 | Entity | ObjectProperty | Explanation |
 | --- | --- | --- |
 |DEM-Core:Policy|classification|Type of policy (TBC), such as: data management, format, access, ...|
@@ -98,7 +101,8 @@ Describes a risk of a policy.
 |DEM-Policy:PolicyStatement|language|The language used for the criteria definition (natural, ReAL, SWRL, etc.).|
 |DEM-Policy:RequirementLevel|complianceLevel|Describes the level of compliance.|
 
-###Semantic Relations###
+### Semantic Relations
+
 | From Entity… | Relation | Explanation | …to Entity |
 | --- | --- | --- | --- |
 |DEM-Core:Policy|addQACriterion|Refers to a quality assurance criterion for a policy.|DEM-Policy:QualityAssuranceCriterion|
@@ -114,7 +118,7 @@ Describes a risk of a policy.
 |DEM-Policy:QualityAssuranceCriterion|hasImplementation|Links a quality assurance criterion to a quality assurance method that implements the criterion.|DEM-Policy:QualityAssuranceMethod|
 |DEM-Policy:QualityAssuranceMethod|verifies|A quality assurance method verifies that a quality assurance criterion or test is fulfilled regarding the related ecosystem entity.|All DEM entities|
 
-####SCAPE-Preservation Policy Elements
+#### SCAPE-Preservation Policy Elements
 
 The DEM Policy Model is supplemented by preservation policy elements which has been developed by the SCAPE project. The following elements have been imported as entities to the model:
 
@@ -132,13 +136,14 @@ The DEM Policy Model is supplemented by preservation policy elements which has b
 For a definition of the SCAPE-Preservation Policy entities, please see:
 [http://wiki.opf-labs.org/display/SP/Policy+Elements](http://wiki.opf-labs.org/display/SP/Policy+Elements).
 
-#DEM Process Model
+# DEM Process Model
 
 The purpose of the DEM Process model is to capture which Ecosystem entity is processed by a certain process and which *Ecosystem Agent* is part of the process. The process flow is not modelled, a link to an implementation (e.g. to a BPMN file) can be added.
 
 ![ Process Model ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/DEM_Processes.jpg )
 
 ## Entities
+
 ### DEM-Process:AggregatedProcess
 An *Aggregated Process* consists of other processes. This entity is used to build a process hierarchy with a tree structure (Subclass of “DEM-Core:Process”).
 ### DEM-Process:EcosystemEvent
@@ -160,7 +165,8 @@ Humans can have a designated role.
 ### DEM-Process:Slot
 An input- or output slot is linked to a process and defines which entity types can be passed as input or output of the process.
 
-###Object Properties###
+### Object Properties
+
 | Entity | ObjectProperty | Explanation |
 | --- | --- | --- |
 |DEM-Core:Process|hasAutomationState|Links an Automation State to a process.|
@@ -171,7 +177,8 @@ An input- or output slot is linked to a process and defines which entity types c
 |DEM-Process:Slot|slotNumber|The number of the slot as input or output parameter of the process.|
 |DEM-Process:Slot|slotTemplate|The entity template / type which instances can be passed to this process slot.|
 
-###Semantic Relations###
+### Semantic Relations
+
 | From Entity… | Relation | Explanation | …to Entity |
 | --- | --- | --- | --- |
 |All DEM entities|ownedByPerson (inverse of personOwns)|A Human can own ecosystem entities.|DEM-Process:HumanAgent|
@@ -184,13 +191,14 @@ An input- or output slot is linked to a process and defines which entity types c
 |DEM-Process:Slot|passesOutputTo|The output of a typed process output slot is passed to a process input slot of the same type.|DEM-Process:Slot|
 |DEM-Process:Slot|receivesInputFrom|The typed process input slot receives the output from an output slot of the same type.|DEM-Process:Slot|
 
-#DEM Infrastructure  Model
+# DEM Infrastructure  Model
 
 The DEM Infrastructure model has the purpose to model infrastructure components such as hardware and software, interfaces and the corresponding agents. 
 
 ![ Infrastructure Model ]( https://raw.githubusercontent.com/pericles-project/DEM/master/images/DEM_Infrastructure.jpg )
 
 ## Entities
+
 ### DEM-Infrastructure:AutomaticAgent
 An automatic agent is a non-human agent in the infrastructure of a technical system (Subclass of “DEM-Infrastructure InfrastructureComponent”).
 ### DEM-Infrastructure:AutomatisedActivity
@@ -204,7 +212,8 @@ The interface of a technical system. Ecosystem agents use a service interface to
 ### DEM-Infrastructure:SoftwareAgent
 A software agent infrastructure component (Subclass of “DEM-Infrastructure AutomaticAgent”).
 
-###Semantic Relations###
+### Semantic Relations
+
 | From Entity… | Relation | Explanation | …to Entity |
 | --- | --- | --- | --- |
 |DEM-Core:DigitalObject|accessedVia|This component is accessed via a service interface.|DEM-Infrastructure:ServiceInterface|
@@ -215,7 +224,7 @@ A software agent infrastructure component (Subclass of “DEM-Infrastructure Aut
 |DEM-Infrastructure:ServiceInterface|providesAccessTo|The service interface provides access to digital objects, technical services, processes, or infrastructure components as hardware- or software agents.|DEM-Infrastructure:InfrastructureComponent, DEM-Core:Process, DEM-Core:DigitalObject, DEM-Core:TechnicalService|
 |DEM-Infrastructure:AutomaticAgent|runsOn|A software or hardware agent runs on a server.|DEM-Core:TechnicalService|
 
-#DEM Analysis Model
+# DEM Analysis Model
 
 The DEM can be seen as a multigraph. The entities are nodes and their relations are edges. The DEM Analysis model provides entities and special relations for edges which can be used to record additional meta-information on top of a DEM instance. The DEM Analysis model can therefore be used for arbitrary graph analysis models. Note that the DEM provides the required structure for model analyses, but not the algorithms that perform the analyses. 
 
@@ -246,12 +255,14 @@ Can be used to mark an warning of entities (Subclass of “DEM-Analysis:Annotati
 ### DEM-Analysis:WeightedRelation
 This entity corresponds to a weighted edge in the graph. It can also be used to weight entities by pointing the "from" and the "to" to the same entity.
 
-###Object Properties###
+###Object Properties
+
 | Entity | ObjectProperty | Explanation |
 | --- | --- | --- |
 |DEM-Analysis:WeightedRelation|hasValue|Assigns a weight to a weighted relation.|
 
-###Semantic Relations###
+### Semantic Relations
+
 | From Entity… | Relation | Explanation | …to Entity |
 | --- | --- | --- | --- |
 |All DEM entities|hasAnnotation (inverse of annotates)|The ecosystem entity has an annotation.|DEM-Analysis:Annotation|
